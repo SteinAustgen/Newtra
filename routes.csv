@@ -1,39 +1,131 @@
 route_id,signboard,jeep_color,from_stop_id,to_stop_id,regular_fare,discounted_fare,notes
 101,Angeles - San Fernando (Highway),Traditional / White Modern,1,5,35,28,Drops at Super 8 after 7 AM; goes to HAU before 7 AM
-102,San Fernando - Angeles (Highway),Traditional / White Modern,5,1,35,28,Passes Telabastagan and Sindalan and Dolores
+102,San Fernando - Angeles (Highway),Traditional / White Modern,5,1,35,28,"Passes Telabastagan, OLFU, Sindalan, Maimpis, and Dolores"
 103,SM Pampanga - Intersection,Traditional / White Modern,2,1,13,11,Via Robinsons Starmills and Lazatin Blvd
-104,Intersection - SM Pampanga,Traditional / White Modern,1,2,13,11,Terminal located near SM Pampanga Annex
-105,San Fernando - Palengke / Capitol,Traditional / White Modern,1,3,13,11,Passes Provincial Capitol and Cathedral
+104,Intersection - SM Pampanga,Traditional / White Modern,1,2,13,11,Corrected: SMP terminal is at old exit near Starbucks/SOGO (not Annex); Puregold at Intersection
+105,San Fernando - Palengke / Capitol,Traditional / White Modern,1,3,13,11,Passes SM Downtown; take Palawe jeep at SM Downtown for Provincial Capitol
 106,Palengke - Intersection,Traditional / White Modern,3,1,13,11,Short city loop
-107,SM Pampanga - Maimpis / SACOP,Green / E-Jeep,2,4,18,15,Passes Capital Town and Calcutta Medical Center
-108,Maimpis - SM Pampanga,Green / E-Jeep,4,2,18,15,Departs roughly every 30 minutes
-109,San Fernando - Mexico - Arayat,Traditional / White Modern,2,19,15,12,First leg toward Mexico Public Market
-110,Mexico - Arayat,Traditional / White Modern,19,20,25,20,Continuation of San Fernando - Arayat jeep
-111,Arayat - Mexico,Traditional / White Modern,20,19,25,20,Return trip via Sta. Ana
-112,Mexico - SM Pampanga,Traditional / White Modern,19,2,15,12,Drops at SM Pampanga / Robinsons
-113,San Fernando - Candaba,Traditional / White Modern,2,21,35,28,Passes Mexico and Sta. Ana
-114,Candaba - SM Pampanga,Traditional / White Modern,21,2,35,28,Return trip to San Fernando
-115,Guagua - San Fernando,Traditional / White Modern,13,1,25,20,Passes Bacolor via Jose Abad Santos Ave
+107,SM Pampanga - Maimpis / SACOP,Green / E-Jeep,2,4,18,15,"Passes Capital Town & Calcutta; note Green jeep fare ~P26 SMP-Calcutta, E-jeep ~P15-17 min"
+108,Maimpis - SM Pampanga,Green / E-Jeep,4,2,18,15,Green jeep departs roughly every 30 minutes
+109,San Fernando - Mexico - Arayat,Traditional / White Modern,2,19,15,12,First leg toward Mexico Public Market via Lagundi
+110,Mexico - Arayat,Traditional / White Modern,19,20,25,20,Continuation of San Fernando - Arayat jeep via Sta. Ana
+111,Arayat - Mexico,Traditional / White Modern,20,19,25,20,Return trip via Sta. Ana (early trips start 3-4 AM)
+112,Mexico - SM Pampanga,Traditional / White Modern,19,2,15,12,Drops at SM Pampanga / Robinsons via Lagundi
+113,San Fernando - Candaba,Traditional / White Modern,2,21,35,28,"Passes Lagundi, Mexico, and Sta. Ana"
+114,Candaba - SM Pampanga,Traditional / White Modern,21,2,35,28,Return trip to SM Pampanga / Robinsons / San Fernando
+115,Guagua - San Fernando,Traditional / White Modern,13,1,25,20,Passes Bacolor via JASA (or Betis via OG Road)
 116,San Fernando - Guagua,Traditional / White Modern,1,13,25,20,Loads near Intersection / Jollibee area
-117,Lubao - Guagua,Traditional / White Modern,14,13,15,12,Passes Sta. Cruz and Sto. Tomas Lubao
-118,Guagua - Lubao,Traditional / White Modern,13,14,15,12,Loads at Guagua Public Market Terminal
-119,Floridablanca - Guagua,Traditional / White Modern,15,13,20,16,Passes Valdez and Sta. Monica
+117,Lubao - Guagua,Traditional / White Modern,14,13,15,12,Passes Sta. Cruz and Sto. Tomas Lubao along JASA/OG Rd
+118,Guagua - Lubao,Traditional / White Modern,13,14,15,12,Loads at Guagua Public Market Terminal (Plaza Burgos)
+119,Floridablanca - Guagua,Traditional / White Modern,15,13,20,16,"Passes Valdez, Sta. Monica, and Golangco Junction (may turn at Golangco during floods)"
 120,Guagua - Floridablanca,Traditional / White Modern,13,15,20,16,Loads at Guagua Public Market Terminal
-121,Sasmuan - Guagua,Traditional / White Modern,16,13,15,12,Short inter-town route
+121,Sasmuan - Guagua,Traditional / White Modern,16,13,15,12,Short inter-town route along Guagua-Sasmuan Rd
 122,Guagua - Sasmuan,Traditional / White Modern,13,16,15,12,Loads at Guagua Public Market Terminal
-123,Apalit - San Fernando,Traditional / White Modern,17,1,30,24,Passes San Simon and Minalin Junction and Sto. Tomas
+123,Apalit - San Fernando,Traditional / White Modern,17,1,30,24,"Passes San Simon, Minalin Junction, and Sto. Tomas via MacArthur Hwy"
 124,San Fernando - Apalit,Traditional / White Modern,1,17,30,24,Loads at San Fernando Intersection
-125,Macabebe / Masantol - Apalit,Traditional / White Modern,18,17,18,15,Connects coastal towns to McArthur Highway
-126,Apalit - Macabebe / Masantol,Traditional / White Modern,17,18,18,15,Loads near Apalit Crossing
-127,C-Point - Balibago - H-Way,Gray,6,7,15,12,Runs from SM Clark through Balibago to Jenra
-128,C-Point - Balibago - H-Way,Gray,7,6,15,12,Return trip to SM City Clark
-129,Villa - Pampang,Yellow,7,8,13,11,Connects Jenra/Rotonda to HAU and Nepo Quad
-130,Villa - Pampang,Yellow,8,7,13,11,Return loop to Angeles Crossing
-131,Angeles - Dau,Checkered / Highway,7,9,15,12,Drops along McArthur Hwy near Dau Terminal
-132,Dau - Angeles,Checkered / Highway,9,7,15,12,Return trip to Angeles Rotonda
-133,Dau - Mabalacat,Traditional / White Modern,9,10,18,15,Passes Xevera and Madapdap turnoff
-134,Mabalacat - Dau,Traditional / White Modern,10,9,18,15,Return trip toward Dau / Angeles
-135,Angeles - Magalang,Traditional / White Modern,7,11,28,22,Passes Marquee Mall and Pandan
-136,Magalang - Angeles,Traditional / White Modern,11,7,28,22,Return trip to Angeles Crossing
-137,Angeles - Porac,Traditional / White Modern,8,12,25,20,Loads near Nepo Quad / Friendship Highway
-138,Porac - Angeles,Traditional / White Modern,12,8,25,20,Return trip to Nepo / Angeles Proper
+125,Macabebe / Masantol - Apalit,Traditional / White Modern,18,17,18,15,Connects coastal towns to MacArthur Highway at Apalit Crossing
+126,Apalit - Macabebe / Masantol,Traditional / White Modern,17,18,18,15,Loads near Apalit Crossing / Public Market
+127,C-Point - Balibago - H-Way,Purple / Gray,6,7,15,12,"Runs 24/7 (Purple) from SM Clark through Balibago, Jenra, HAU, Miranda St, AUF"
+128,C-Point - Balibago - H-Way,Purple / Gray,7,6,15,12,Return trip to SM City Clark via AUF & Checkpoint
+129,Villa - Pampang,Yellow,7,8,13,11,Connects Jollibee Rotonda & Jenra to HAU/Nepo (full loop continues to Super 8 & Telabastagan)
+130,Villa - Pampang,Yellow,8,7,13,11,Return loop via Miranda St to Jollibee Angeles Rotonda (~6 AM - 9 PM)
+131,Angeles - Dau (via Checkpoint/Astro),Checkered / Highway,7,9,15,12,"Needs transfer: highway Dau/Mabalacat jeeps stage at Astro/Checkpoint (24), not Jenra (7)"
+132,Dau - Angeles (via Checkpoint/Astro),Checkered / Highway,9,7,15,12,Needs transfer: Dau jeeps drop at Astro/Checkpoint (24); take Purple/Gray to Jenra (7)
+133,Dau - Mabalacat,Traditional / White Modern,9,10,18,15,"Passes Mabiga, Xevera, and Madapdap turnoff along MacArthur Hwy"
+134,Mabalacat - Dau,Traditional / White Modern,10,9,18,15,Return trip toward Dau / Astro
+135,Angeles (Marquee) - Magalang,Traditional / White Modern,7,11,28,22,"Needs correction: Magalang jeeps load at Marquee Mall (23), not Jenra (7); take Blue jeep to Marquee"
+136,Magalang - Angeles (Marquee),Traditional / White Modern,11,7,28,22,Needs correction: drops at Marquee Mall (23); transfer to Blue Pandan-Pampang jeep for Jenra (7)
+137,Angeles - Porac,Traditional / White Modern,8,12,25,20,Main Porac terminal near Sandra Mall (7 area) & Nepo Mart; Nepo Quad (8) hosts Manibaug jeeps
+138,Porac - Angeles,Traditional / White Modern,12,8,25,20,"Return trip to Nepo / Sandra Mall, Angeles Proper"
+139,Villa - Pampang (Telabastagan),Yellow,7,22,15,12,Jollibee Rotonda - Jenra - HAU - Super 8 - Petron/SM Telabastagan (~6 AM - 9 PM)
+140,Villa - Pampang (Telabastagan Return),Yellow,22,7,15,12,Petron Telabastagan - Super 8 - HAU - Miranda St - Jollibee Rotonda
+141,Villa - Pampang (Market),Yellow,7,36,14,11,Connects Angeles Rotonda/Jenra to Pampang Public Market
+142,Villa - Pampang (Market Return),Yellow,36,7,14,11,Return from Pampang Public Market to Angeles Rotonda
+143,Pandan - Pampang,Blue,23,36,15,12,Marquee Mall - Pandan - Angeles City Proper - Pampang Public Market
+144,Pampang - Pandan (Marquee),Blue,36,23,15,12,Pampang Public Market - Angeles Proper - Marquee Mall Terminal
+145,Checkpoint - Friendship,Gold,6,51,15,12,Connects SM City Clark Main Terminal to Korean Town / Friendship Hwy
+146,Friendship - Checkpoint,Gold,51,6,15,12,Return from Korean Town / Friendship Hwy to SM City Clark
+147,Angeles - Sapangbato,Red,7,37,25,20,Angeles Proper - Korean Town (51) - Clark Gate 3 / Berthaphil - Sapangbato
+148,Sapangbato - Angeles,Red,37,7,25,20,Sapangbato - Korean Town (51) - Angeles City Proper
+149,Checkpoint - Hensonville,White,6,7,15,12,SM City Clark - Hensonville - San Nicolas Market - Angeles Proper
+150,Hensonville - Checkpoint,White,7,6,15,12,Angeles Proper - San Nicolas Market - Hensonville - SM City Clark
+151,Magalang - Marquee Mall,Traditional / White Modern,11,23,22,18,Loads near Uncle John's/Jollibee Magalang; drops at Marquee Mall Terminal
+152,Marquee Mall - Magalang,Traditional / White Modern,23,11,22,18,Marquee Mall Terminal direct to Jollibee Magalang Town Proper
+153,Magalang - Mabalacat,Traditional / White Modern,11,10,20,16,"Via Sta. Ines, Bundagul, Tinabang; terminal behind Chowking Mabalacat (~8 PM last trip)"
+154,Mabalacat - Magalang,Traditional / White Modern,10,11,20,16,Terminal behind Chowking at Mabalacat Public Market (~8 PM last trip)
+155,Angeles - Manibaug (Porac),Traditional / White Modern,8,39,15,12,Stages in front of Nepo Quad; passes Fiesta Communities Porac
+156,Manibaug - Angeles (Nepo),Traditional / White Modern,39,8,15,12,Drops at Sandra Mall / McDo Newpoint / Nepo Quad
+157,SM Clark - Marquee Mall,Traditional / White Modern,6,23,15,12,Direct link between SM City Clark and Marquee Mall Terminal
+158,Marquee Mall - SM Clark,Traditional / White Modern,23,6,15,12,Direct link from Marquee Mall Terminal to SM City Clark
+159,Dau - Apalit (Modern Jeep),White Modern / Minibus,9,17,45,36,"MacArthur Hwy corridor passing Angeles, Sindalan, JBL (44), SF, Sto. Tomas, San Simon"
+160,Apalit - Dau (Modern Jeep),White Modern / Minibus,17,9,45,36,MacArthur Hwy northbound corridor from Apalit to Dau Terminal
+161,SM Pampanga - Clark Maingate (NLEX),Modern / Express,2,6,45,36,Via NLEX / Expressway; also serves Robinsons Starmills (33)
+162,Clark Maingate - SM Pampanga (NLEX),Modern / Express,6,2,45,36,Via NLEX / Expressway from SM Clark / Bayanihan Terminal
+163,Madapdap - SM Pampanga (NLEX),Traditional / White Modern,38,2,45,36,Madapdap Resettlement to SM Pampanga / San Fernando via NLEX
+164,SM Pampanga - Madapdap (NLEX),Traditional / White Modern,2,38,45,36,SM Pampanga to Madapdap Resettlement via NLEX
+165,Bulaon - San Fernando Palengke,Traditional / White Modern,34,3,15,12,Bulaon Resettlement / Northville 14 to San Fernando Palengke
+166,San Fernando Palengke - Bulaon,Traditional / White Modern,3,34,15,12,San Fernando Palengke to Bulaon Resettlement / Northville 14
+167,Palawe (Capitol) - SM Downtown / Palengke,Traditional / White Modern,47,46,14,11,Connects Provincial Capitol / NBI via Capitol Blvd to SM Downtown & Palengke
+168,SM Downtown / Palengke - Capitol (Palawe),Traditional / White Modern,46,47,14,11,Stages in front of SM City San Fernando Downtown
+169,Bacolor (San Isidro) - San Fernando,Traditional / White Modern,25,3,15,12,Via Magliman to San Fernando Palengke
+170,San Fernando - Bacolor (San Isidro),Traditional / White Modern,3,25,15,12,San Fernando Palengke to Bacolor via Magliman
+171,Sto. Tomas / San Matias - San Fernando,Traditional / White Modern,32,3,14,11,Short-haul MacArthur Hwy route to San Fernando Palengke
+172,San Fernando - Sto. Tomas / San Matias,Traditional / White Modern,3,32,14,11,San Fernando Palengke to Sto. Tomas / San Matias / Sapa
+173,Minalin - Sto. Tomas / San Fernando,Traditional / White Modern,27,32,15,12,Connects Minalin Poblacion to Sto. Tomas Crossing along MacArthur Hwy
+174,Sto. Tomas - Minalin,Traditional / White Modern,32,27,15,12,Feeder route from Sto. Tomas Crossing to Minalin Poblacion
+175,San Simon - San Fernando,Traditional / White Modern,29,1,22,18,MacArthur Hwy corridor from San Simon / San Pedro to San Fernando
+176,San Fernando - San Simon,Traditional / White Modern,1,29,22,18,San Fernando Intersection to San Simon Crossing
+177,Masantol - Macabebe,Traditional / White Modern,26,18,14,11,Delta corridor connecting Masantol Public Market to Macabebe Terminal
+178,Macabebe - Masantol,Traditional / White Modern,18,26,14,11,Macabebe Terminal to Masantol Public Market
+179,San Luis - Mexico,Traditional / White Modern,28,19,18,15,Eastern corridor connecting San Luis Poblacion to Mexico Public Market (continues to SF)
+180,Mexico - San Luis,Traditional / White Modern,19,28,18,15,Mexico Public Market to San Luis Town Proper
+181,Sta. Rita - Guagua,Traditional / White Modern,31,13,14,11,Short inter-town route (San Fernando - Sta. Rita jeeps pass Guagua)
+182,Guagua - Sta. Rita,Traditional / White Modern,13,31,14,11,Guagua Public Market Terminal to Sta. Rita Poblacion
+183,Porac - Guagua (via Sta. Rita),Traditional / White Modern,12,13,25,20,Connects Porac Town Proper through Sta. Rita (31) to Guagua Public Market
+184,Guagua - Porac (via Sta. Rita),Traditional / White Modern,13,12,25,20,Guagua Public Market Terminal through Sta. Rita (31) to Porac
+185,Pandacaqui - Marquee Mall,Traditional / White Modern,41,23,20,16,Direct resettlement link to Marquee Mall Terminal (Angeles)
+186,Marquee Mall - Pandacaqui,Traditional / White Modern,23,41,20,16,Marquee Mall Terminal to Pandacaqui Resettlement (Mexico)
+187,Pandacaqui - SM Pampanga,Traditional / White Modern,41,2,30,24,Via Sta. Rosa OG Rd or Expressway to SM Pampanga / San Fernando
+188,SM Pampanga - Pandacaqui,Traditional / White Modern,2,41,30,24,SM Pampanga to Pandacaqui Resettlement (Mexico)
+189,Mawaque - Marquee Mall,Traditional / White Modern,43,23,20,16,Mawaque Resettlement (Mabalacat) to Marquee Mall Terminal (Angeles)
+190,Marquee Mall - Mawaque,Traditional / White Modern,23,43,20,16,Marquee Mall Terminal to Mawaque Resettlement (Mabalacat)
+191,San Roque (Arbol) - SM Pampanga (via JASA),Traditional / White Modern,53,2,35,28,"San Roque Sta. Cruz Lubao SM via JASA Road Transport Cooperative (passes 54, 14, 52, 13, 25)"
+192,SM Pampanga - San Roque (Arbol) (via JASA),Traditional / White Modern,2,53,35,28,"Return trip from SM Pampanga via Guagua (13), Lubao (14), and Sta. Cruz (54)"
+193,San Roque (Arbol) - Guagua (via Sta. Cruz),Traditional / White Modern,53,13,22,18,"Passes Sta. Cruz Lubao (54), Lubao Municipal Hall (14), and Golangco Junction (52)"
+194,Guagua - San Roque (Arbol) (via Sta. Cruz),Traditional / White Modern,13,53,22,18,From Guagua Public Market Terminal via Lubao (14) and Sta. Cruz (54) to San Roque Arbol
+195,Balibago / Checkpoint - Dau,Traditional / White Modern,24,9,14,11,Short MacArthur Hwy hop connecting Astro/Checkpoint to Dau Terminal
+196,Dau - Balibago / Checkpoint (Astro),Traditional / White Modern,9,24,14,11,Short MacArthur Hwy hop from Dau Terminal to Astro/Checkpoint
+197,Balibago / Checkpoint - SM Clark,Purple / Gray,24,6,14,11,Purple/Gray C-Point - Holy - Hwy jeeps entering SM City Clark Main Gate (24/7)
+198,SM Clark - Balibago / Checkpoint,Purple / Gray,6,24,14,11,SM City Clark Main Gate to Balibago / Checkpoint transfer point (24/7)
+199,Sta. Ana - Mexico,Traditional / White Modern,30,19,18,15,Passing Arayat / Candaba - San Fernando jeeps along Sta. Ana - Mexico corridor
+200,Mexico - Sta. Ana,Traditional / White Modern,19,30,18,15,Mexico Public Market toward Sta. Ana Town Proper (Arayat/Candaba corridor)
+201,Robinsons Starmills - Intersection,Traditional / White Modern,33,1,14,11,Dolores / Palengke jeeps passing Robinsons Starmills along JASA
+202,Intersection - Robinsons Starmills,Traditional / White Modern,1,33,14,11,San Fernando Intersection to Robinsons Starmills / SM Pampanga
+203,Sindalan - San Fernando Intersection,Traditional / White Modern,35,1,16,13,Passing Angeles - San Fernando jeeps along MacArthur Hwy (24/7)
+204,San Fernando Intersection - Sindalan,Traditional / White Modern,1,35,16,13,Passing Angeles - San Fernando jeeps to Jumbo Jenra / Puregold Sindalan (24/7)
+205,Betis - Guagua (OG Road),Traditional / White Modern,40,13,14,11,Old National Highway / OG Road jeeps passing Betis to Guagua Public Market
+206,Guagua - Betis (OG Road),Traditional / White Modern,13,40,14,11,OG Road jeeps from Guagua Public Market through Betis toward San Fernando
+207,Lagundi - SM Pampanga,Traditional / White Modern,42,2,14,11,Passing Mexico / Arayat / Candaba jeeps dropping at SM City Pampanga
+208,SM Pampanga - Lagundi,Traditional / White Modern,2,42,14,11,SM Pampanga to Lagundi Barangay Hall / SOGO Mexico along JASA
+209,San Fernando Palengke - JBL Hospital,Traditional / White Modern,3,44,14,11,Short city/highway drop-off at Jose B. Lingad Memorial General Hospital
+210,JBL Hospital - San Fernando Palengke,Traditional / White Modern,44,3,14,11,From JBL Hospital / Dolores to San Fernando Palengke / SM Downtown
+211,SM Pampanga - Calcutta Medical Center,Green,2,45,26,21,Green Maimpis / SACOP jeep from SOGO/SMP (~30-min intervals; last stop Calcutta)
+212,Calcutta Medical Center - SM Pampanga,Green,45,2,26,21,Green Maimpis / SACOP jeep from Calcutta Medical Center to SM Pampanga
+213,Nepo / HAU - AUF,Purple,8,48,14,11,Purple C-Point - Holy - Hwy loop via Miranda St to Angeles University Foundation (24/7)
+214,AUF - SM City Clark,Purple,48,6,14,11,Purple C-Point - Holy - Hwy loop from AUF via Balibago/Checkpoint to SM Clark (24/7)
+215,San Fernando Intersection - OLFU Pampanga,Traditional / White Modern,1,49,18,15,Passing Angeles - San Fernando jeeps dropping at Greenfields / OLFU (24/7)
+216,OLFU Pampanga - Angeles Crossing (Super 8),Traditional / White Modern,49,5,16,13,Passing Angeles - San Fernando jeeps northbound to Super 8 / Telabastagan (24/7)
+217,San Fernando Intersection - Waltermart / Vista Mall,Traditional / White Modern / E-Jeep,1,50,14,11,Passing Angeles - SF jeeps and Maimpis E-jeeps along MacArthur Hwy
+218,Waltermart / Vista Mall - San Fernando Intersection,Traditional / White Modern / E-Jeep,50,1,14,11,Southbound MacArthur Hwy drop-off back to San Fernando Intersection
+219,Floridablanca - Golangco Junction,Traditional / White Modern,15,52,16,13,Floridablanca - Guagua jeeps (also temporary turnaround when Guagua floods)
+220,Golangco Junction - Guagua Public Market,Traditional / White Modern,52,13,14,11,Siran / Floridablanca / Lubao jeeps entering Guagua Public Market Terminal
+221,San Roque (Arbol) - Sta. Cruz (Lubao),Traditional / White Modern,53,54,14,11,First leg of San Roque - Sta. Cruz - Guagua - SM Pampanga (via JASA Rd)
+222,Sta. Cruz (Lubao) - Guagua Public Market,Traditional / White Modern,54,13,18,15,Continues via Lubao Municipal Hall (14) and Golangco (52) to Guagua Public Market
+223,AUF - Nepo / HAU,Purple,48,8,14,11,Return leg via Purple C-Point - Holy - Hwy loop (24/7)
+224,SM City Clark - AUF,Purple,6,48,14,11,Purple C-Point - Holy - Hwy from SM Clark via Balibago/Jenra/HAU/Miranda St to AUF (24/7)
+225,OLFU Pampanga - San Fernando Intersection,Traditional / White Modern,49,1,18,15,Southbound Angeles - San Fernando jeeps from OLFU / Greenfields to Intersection (24/7)
+226,Angeles Crossing (Super 8) - OLFU Pampanga,Traditional / White Modern,5,49,16,13,Southbound Angeles - San Fernando jeeps from Super 8 to OLFU / Greenfields (24/7)
+227,Golangco Junction - Floridablanca,Traditional / White Modern,52,15,16,13,Return trip from Golangco Junction along JASA/Floridablanca Rd to Floridablanca Terminal
+228,Guagua Public Market - Golangco Junction,Traditional / White Modern,13,52,14,11,Westbound Guagua - Floridablanca / Lubao / Siran jeeps passing Golangco Junction
+229,Sta. Cruz (Lubao) - San Roque (Arbol),Traditional / White Modern,54,53,14,11,Return leg from Sta. Cruz Lubao to San Roque Terminal (San Roque Arbol)
+230,Guagua Public Market - Sta. Cruz (Lubao),Traditional / White Modern,13,54,18,15,Westbound San Roque - Sta. Cruz - Guagua jeeps from Guagua Public Market via Lubao
