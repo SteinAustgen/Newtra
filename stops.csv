@@ -3,9 +3,9 @@ stop_id,name,municipality,lat,lng
 2,SM City Pampanga Jeepney Terminal,City of San Fernando,15.0518,120.6994
 3,San Fernando Palengke (Poblacion),City of San Fernando,15.0286,120.6931
 4,Maimpis Government Center (SACOP),City of San Fernando,15.0694,120.6542
-5,Angeles Crossing / Super 8,Angeles City,15.1338,120.5912
+5,Angeles Jenra / Rotonda,Angeles City,15.1338,120.5912
 6,SM City Clark Jeepney Terminal,Angeles City,15.1678,120.5801
-7,Angeles Jenra / Rotonda,Angeles City,15.1348,120.5901
+7,,Angeles City,15.1348,120.5901
 8,Nepo Quad / HAU Area,Angeles City,15.1328,120.5888
 9,Dau Bus Terminal / McArthur Hwy,Mabalacat,15.1744,120.5881
 10,Mabalacat Public Market,Mabalacat,15.2225,120.5739
@@ -26,8 +26,8 @@ stop_id,name,municipality,lat,lng
 25,Bacolor Town Proper,Bacolor,14.9984,120.6527
 26,Masantol Town Proper,Masantol,14.8845,120.7098
 27,Minalin Town Proper,Minalin,14.9677,120.6859
-28,San Luis Town Proper,San Luis,15.04,120.7919
-29,San Simon Town Proper / Crossing,San Simon,14.9981,120.78
+28,San Luis Town Proper,San Luis,15.0400,120.7919
+29,San Simon Town Proper / Crossing,San Simon,14.9981,120.7800
 30,Santa Ana Town Proper,Santa Ana,15.0939,120.7681
 31,Santa Rita Town Proper,Santa Rita,14.9953,120.6153
 32,Santo Tomas Town Proper / San Matias,Santo Tomas,14.9911,120.7431
@@ -40,16 +40,92 @@ stop_id,name,municipality,lat,lng
 39,Manibaug (Porac),Porac,15.1079,120.5624
 40,Betis (Guagua),Guagua,14.9806,120.6483
 41,Pandacaqui Resettlement,Mexico,15.1781,120.6446
-42,Lagundi (Mexico),Mexico,15.053,120.7096
+42,Lagundi (Mexico),Mexico,15.0530,120.7096
 43,Mawaque Resettlement,Mabalacat,15.2032,120.6037
 44,Jose B. Lingad Memorial General Hospital (JBL),City of San Fernando,15.0344,120.6845
 45,Mother Teresa of Calcutta Medical Center,City of San Fernando,15.0658,120.6538
 46,SM City San Fernando Downtown,City of San Fernando,15.0277,120.6924
 47,Pampanga Provincial Capitol,City of San Fernando,15.0239,120.6872
-48,Angeles University Foundation (AUF),Angeles City,15.145,120.596
-49,Our Lady of Fatima University (OLFU) Pampanga,City of San Fernando,15.087,120.6285
+48,Angeles University Foundation (AUF),Angeles City,15.1450,120.5960
+49,Our Lady of Fatima University (OLFU) Pampanga,City of San Fernando,15.0870,120.6285
 50,Waltermart / Vista Mall San Fernando,City of San Fernando,15.0515,120.6697
 51,Korean Town / Friendship Highway,Angeles City,15.1559,120.5551
 52,Golangco Junction (Siran / JASA),Guagua,14.9721,120.5983
 53,San Roque Terminal (San Roque Arbol),Lubao,14.8982,120.5433
 54,Santa Cruz (Lubao) / JASA,Lubao,14.9117,120.5644
+55,Sulipan Crossing / Bridge,Apalit,14.9388,120.7596
+56,San Isidro / Magliman (Bacolor),Bacolor,15.0374,120.6461
+57,San Pedro (Cutcut) / MacArthur Hwy,San Simon,15.0100,120.7779
+58,San Matias Crossing (MacArthur Hwy),Santo Tomas,15.0079,120.7122
+59,Sapa (Sto. Nino),Santo Tomas,15.0040,120.7072
+60,Santo Domingo / MacArthur Hwy,Minalin,14.9901,120.7423
+61,San Gabriel (Macabebe),Macabebe,14.9115,120.7193
+62,Santa Lucia Wakas (Masantol),Masantol,14.8848,120.6990
+63,Mangga-Cacutud (Arayat),Arayat,15.1474,120.7621
+64,Bahay Pare (Candaba),Candaba,15.0317,120.8815
+65,San Carlos (San Luis),San Luis,15.0427,120.7596
+66,San Isidro (Magalang),Magalang,15.2247,120.6388
+67,Becuran (Santa Rita),Santa Rita,15.0089,120.5932
+68,Valdez (Floridablanca),Floridablanca,14.9852,120.5383
+69,Pio Model Community (Porac),Porac,15.0478,120.5244
+70,Panipuan (San Fernando),City of San Fernando,15.1157,120.6354
+71,Calulut (San Fernando),City of San Fernando,15.0961,120.6479
+72,Marisol / Ninoy Aquino (Angeles),Angeles City,15.1503,120.5962
+73,Capaya (Angeles),Angeles City,15.1456,120.6173
+74,Cutcut / Sunset (Angeles),Angeles City,15.1376,120.5821
+75,Xevera / Tabun (Mabalacat),Mabalacat,15.2490,120.5636
+76,San Juan (Mexico),Mexico,15.1193,120.6989
+77,San Jose Malino (Mexico),Mexico,15.1274,120.6733
+78,Natividad (Guagua),Guagua,14.9942,120.5849
+79,San Joaquin (Santa Ana),Santa Ana,15.0961,120.7644
+80,San Juan (Santa Ana),Santa Ana,15.0872,120.7694
+81,Santo Tomas Ferry / Fish Port (Sasmuan),Sasmuan,14.9488,120.6238
+82,Malusac Coastal Pier (Sasmuan),Sasmuan,14.8588,120.6209
+83,Cabetican / DHVSU Bacolor Gate,Bacolor,14.9903,120.6502
+84,Tinajero (Bacolor),Bacolor,14.9889,120.6653
+85,Dila-dila (Santa Rita),Santa Rita,15.0177,120.5787
+86,San Basilio (Santa Rita),Santa Rita,15.0330,120.5829
+87,Basa Air Base Gate / Del Carmen (Floridablanca),Floridablanca,14.9793,120.5006
+88,PSAU / San Agustin (Magalang),Magalang,15.2235,120.6890
+89,San Agustin / Candaba-Baliuag Rd,Candaba,15.0910,120.8314
+90,San Juan Baño / Mt. Arayat Park (Arayat),Arayat,15.1721,120.7656
+91,Sampaloc (Apalit),Apalit,14.9598,120.7576
+92,Bebe Anac (Masantol),Masantol,14.8794,120.7073
+93,San Isidro / NLEX Exit (San Simon),San Simon,15.0065,120.7546
+94,Santa Rita (Minalin),Minalin,14.9785,120.6901
+95,Santa Cruz Pambilog (San Luis),San Luis,15.0641,120.8138
+96,San Juan (San Luis),San Luis,15.0609,120.8066
+97,Caduang Tete (Macabebe),Macabebe,14.9269,120.7224
+98,Santo Nino (Macabebe),Macabebe,14.9077,120.6926
+99,San Esteban (Macabebe),Macabebe,14.8553,120.6476
+100,Consuelo (Macabebe),Macabebe,14.8037,120.6561
+101,Santa Lucia (Santa Ana),Santa Ana,15.0930,120.7807
+102,San Nicolas (Santa Ana),Santa Ana,15.1079,120.7818
+103,Santiago (Santa Ana),Santa Ana,15.1079,120.7703
+104,Santa Monica (Sasmuan),Sasmuan,14.9335,120.6250
+105,Tabuyuc / Sto. Rosario (Apalit),Apalit,14.9516,120.7754
+106,Capalangan (Apalit),Apalit,14.9309,120.7681
+107,Pescadores (Candaba),Candaba,15.0907,120.8258
+108,Plazang Luma (Arayat),Arayat,15.1544,120.7710
+109,Arenas (Arayat),Arayat,15.1712,120.6846
+110,San Nicolas 1st (Magalang),Magalang,15.2180,120.6617
+111,San Pedro II (Magalang),Magalang,15.2109,120.6533
+112,San Francisco (Magalang),Magalang,15.2067,120.6485
+113,Nigui (Masantol),Masantol,14.8265,120.6813
+114,San Nicolas (Minalin),Minalin,14.9699,120.6861
+115,San Pablo Proper (San Simon),San Simon,15.0228,120.7542
+116,De La Paz (San Simon),San Simon,15.0238,120.7331
+117,Concepcion (San Simon),San Simon,14.9912,120.8497
+118,Moras de La Paz (Santo Tomas),Santo Tomas,15.0133,120.7061
+119,Poblacion (Santo Tomas),Santo Tomas,14.9889,120.7090
+120,Babo Sacan (Porac),Porac,15.0685,120.5448
+121,Mancatian (Porac),Porac,15.0819,120.5536
+122,Prado Siongco (Lubao),Lubao,14.8803,120.5155
+123,Lourdes / Lauc Pau (Lubao),Lubao,14.8928,120.5348
+124,Cabalantian (Bacolor),Bacolor,15.0053,120.6683
+125,San Matias (Guagua),Guagua,14.9774,120.6217
+126,Pulungmasle (Guagua),Guagua,15.0094,120.5452
+127,Santa Catalina (San Luis),San Luis,15.0586,120.7997
+128,San Nicolas (San Luis),San Luis,15.0421,120.7950
+129,San Roque (San Luis),San Luis,15.0124,120.8412
+130,San Vicente (Santa Rita),Santa Rita,14.9976,120.6145
