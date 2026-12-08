@@ -7,11 +7,10 @@
   <meta name="description" content="Plan jeepney journeys and explore routes, terminals, and fare estimates across Pampanga.">
   <title>Biyaheng Pampanga — Jeepney Routes & Fares</title>
   <link rel="stylesheet" href="style.css">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config={theme:{extend:{colors:{forest:'#103b35',leaf:'#1e6755',gold:'#f2b84b',cream:'#f7f7f2'}}}};</script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+  <script defer src="config.js"></script>
   <script defer src="data.js"></script>
+  <script defer src="maps.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -25,9 +24,13 @@
       <button class="nav-link" data-view-link="directory">Terminals</button>
       <button class="nav-link" data-view-link="fares">Signboards & fares</button>
       <button class="nav-link" data-view-link="contribute">Contribute</button>
+      <button class="nav-link" data-view-link="report"><span class="nav-long">Report a correction</span><span class="nav-short">Report</span></button>
     </nav>
+    <span id="offline-chip" class="offline-chip" hidden>Offline · showing saved data</span>
     <button id="theme-toggle" class="icon-button" aria-label="Toggle dark mode" title="Toggle dark mode"><i data-lucide="moon"></i></button>
   </header>
+
+  <div id="advisory-bar" class="advisory-bar" aria-label="Service announcements" hidden></div>
 
   <main>
     <section id="view-planner" class="view active">
@@ -37,17 +40,25 @@
       </div>
       <div class="planner-layout">
         <section class="panel planner-panel">
-          <div class="panel-heading"><div><p class="eyebrow">PLAN A JOURNEY</p><h2>Where are you headed?</h2></div><button id="locate-btn" class="text-button"><i data-lucide="locate-fixed"></i> Use my location</button></div>
+          <div class="panel-heading"><div><p class="eyebrow">PLAN A JOURNEY</p><h2>Where are you headed?</h2></div><button id="locate-btn" class="text-button" type="button" title="Use your exact location as the starting point"><i data-lucide="locate-fixed"></i> Near me</button></div>
           <label class="field-label" for="origin">Starting point</label><select id="origin" class="field"></select>
-          <button id="swap-btn" class="swap-button" aria-label="Swap origin and destination"><i data-lucide="arrow-down-up"></i></button>
+          <div id="near-box" class="near-box" hidden></div>
+          <button id="swap-btn" class="swap-button" type="button" aria-label="Swap origin and destination"><i data-lucide="arrow-down-up"></i></button>
           <label class="field-label" for="destination">Destination</label><select id="destination" class="field"></select>
-          <div class="form-row"><label class="field-label" for="passenger-type">Passenger fare</label><select id="passenger-type" class="field"><option value="regular">Regular</option><option value="discounted">Student / Senior / PWD (20% estimate)</option></select></div>
-          <button id="plan-btn" class="primary-button"><i data-lucide="route"></i> Find my route</button>
+          <div class="form-row"><label class="field-label" for="passenger-type">Passenger fare</label><select id="passenger-type" class="field"><option value="regular">Regular</option><option value="discounted">Student / Senior / PWD (20% discount)</option></select></div>
+          <button id="plan-btn" class="primary-button" type="button"><i data-lucide="route"></i> Find my route</button>
           <p id="planner-status" class="status" role="status">Loading Pampanga routes…</p>
+          <div id="recent-trips" class="recent" hidden></div>
           <div id="route-results" class="route-results" aria-live="polite"></div>
         </section>
-        <section class="map-panel" aria-label="Google map of Pampanga jeepney journey">
+        <section id="map-panel" class="map-panel" aria-label="Google map of Pampanga jeepney journey">
           <iframe id="map" title="Google Maps — Pampanga" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Pampanga%20Philippines&output=embed" allowfullscreen></iframe>
+          <div id="gmap" class="gmap" role="application" aria-label="Interactive map with live traffic"></div>
+          <div class="map-tools">
+            <button id="traffic-toggle" class="map-chip" type="button" aria-pressed="true"><i data-lucide="car-front"></i> Live traffic</button>
+            <a id="traffic-link" class="map-chip" target="_blank" rel="noopener" href="https://www.google.com/maps/@15.07,120.65,11z/data=!5m1!1e1"><i data-lucide="car-front"></i> Live traffic <i data-lucide="external-link"></i></a>
+          </div>
+          <div id="traffic-legend" class="traffic-legend" hidden><span>Fast</span><i></i><span>Slow</span></div>
           <div class="map-caption"><span class="live-dot"></span> Google Maps</div>
         </section>
       </div>
@@ -55,39 +66,105 @@
 
     <section id="view-directory" class="view">
       <div class="page-heading"><p class="eyebrow">FIND YOUR NEAREST HUB</p><h1>Terminals & stops</h1><p>Browse the directory and use any stop as your trip origin.</p></div>
-      <div class="toolbar"><label class="search-box"><i data-lucide="search"></i><input id="stop-search" type="search" placeholder="Search stops or municipalities…"></label><select id="municipality-filter" class="field compact"><option value="">All municipalities</option></select></div>
+      <div class="toolbar"><label class="search-box"><i data-lucide="search"></i><input id="stop-search" type="search" placeholder="Search stops, landmarks or municipalities…"></label><select id="municipality-filter" class="field compact" aria-label="Filter by municipality"><option value="">All municipalities</option></select><select id="stop-sort" class="field compact" aria-label="Sort stops"><option value="az">Sort: A–Z</option><option value="near">Sort: Nearest to me</option></select></div>
       <div id="stops-grid" class="card-grid"></div>
     </section>
 
     <section id="view-fares" class="view">
-      <div class="page-heading"><p class="eyebrow">KNOW BEFORE YOU GO</p><h1>Signboards & fare guide</h1><p>Explore listed connections and estimate a fare by distance.</p></div>
+      <div class="page-heading"><p class="eyebrow">KNOW BEFORE YOU GO</p><h1>Signboards & fare guide</h1><p>Pick a trip and the fare is worked out for you, using the LTFRB distance matrix.</p></div>
       <div class="fare-layout">
-        <section class="panel"><div class="panel-heading"><div><p class="eyebrow">QUICK ESTIMATE</p><h2>Fare calculator</h2></div></div>
-          <label class="field-label" for="jeep-type">Jeepney type</label><select id="jeep-type" class="field"><option value="traditional">Traditional jeepney</option><option value="modern">Modern jeepney</option></select>
-          <label class="field-label" for="distance-km">Distance (kilometres)</label><input id="distance-km" class="field" type="number" min="0" step="0.1" value="5">
-          <label class="field-label" for="calc-passenger">Passenger type</label><select id="calc-passenger" class="field"><option value="regular">Regular</option><option value="discounted">Student / Senior / PWD (20% estimate)</option></select>
-          <div id="fare-estimate" class="fare-estimate"></div><p class="fine-print">Planning estimate only. Rates may change; confirm fares with the driver or current LTFRB advisories.</p>
+        <section class="panel"><div class="panel-heading"><div><p class="eyebrow">AUTOMATIC FARE</p><h2>Fare calculator</h2></div></div>
+          <label class="field-label" for="fare-from">From</label><select id="fare-from" class="field"></select>
+          <label class="field-label" for="fare-to">To</label><select id="fare-to" class="field"></select>
+          <div id="fare-trip-result" class="fare-trip-result" aria-live="polite"></div>
+          <button id="fare-trip-open" class="text-button" type="button" hidden><i data-lucide="route"></i> See this trip in the route planner</button>
+          <p class="fine-print">Estimate only. Confirm the final fare with the driver or current LTFRB advisories.</p>
         </section>
         <section class="panel"><div class="panel-heading"><div><p class="eyebrow">AT A GLANCE</p><h2>Jeepney colors</h2></div></div>
           <div class="legend-list"><div><span class="color-swatch gray"></span><span><strong>Gray</strong><small>Angeles city routes</small></span></div><div><span class="color-swatch yellow"></span><span><strong>Yellow</strong><small>Angeles city routes</small></span></div><div><span class="color-swatch green"></span><span><strong>Green</strong><small>Route color varies by operator</small></span></div><div><span class="color-swatch checker"></span><span><strong>Checkered</strong><small>Route marking varies</small></span></div></div>
         </section>
       </div>
-      <section class="panel catalog-panel"><div class="panel-heading"><div><p class="eyebrow">AVAILABLE CONNECTIONS</p><h2>Route signboards</h2></div><label class="search-box small-search"><i data-lucide="search"></i><input id="route-search" type="search" placeholder="Search routes…"></label></div><div id="routes-list" class="routes-list"></div></section>
+      <section class="panel matrix-panel"><div class="panel-heading"><div><p class="eyebrow">OFFICIAL RATES</p><h2>LTFRB fare matrix</h2></div></div>
+        <p id="matrix-meta" class="fine-print matrix-meta"></p>
+        <div class="table-scroll"><div id="fare-matrix"></div></div>
+      </section>
+      <section class="panel catalog-panel"><div class="panel-heading"><div><p class="eyebrow">AVAILABLE CONNECTIONS</p><h2>Route signboards <small id="route-count" class="count"></small></h2></div>
+        <div class="catalog-tools"><select id="route-sort" class="field compact" aria-label="Sort routes"><option value="short">Sort: Shortest distance</option><option value="long">Sort: Longest distance</option><option value="near">Sort: Nearest to me</option><option value="fare">Sort: Lowest fare</option><option value="az">Sort: A–Z</option></select>
+        <label class="search-box small-search"><i data-lucide="search"></i><input id="route-search" type="search" placeholder="Search routes…"></label></div></div>
+        <div id="routes-list" class="routes-list"></div></section>
     </section>
 
     <section id="view-contribute" class="view">
-      <div class="page-heading"><p class="eyebrow">HELP THE COMMUNITY</p><h1>Share a route update</h1><p>Know a fare, route, or terminal detail that needs updating? Send it our way.</p></div>
+      <div class="page-heading"><p class="eyebrow">HELP THE COMMUNITY</p><h1>Share a route update</h1><p>Know a new route or terminal? Send it our way. Spotted something wrong on the site? <a href="#report" data-view-link="report">Report a correction</a>.</p></div>
       <form id="contribution-form" class="panel contribution-form">
-        <label class="field-label" for="report-type">What would you like to share?</label><select id="report-type" class="field" required><option value="New jeepney route">New jeepney route</option><option value="Fare update">Fare update</option><option value="Terminal or stop note">Terminal or stop note</option><option value="Correction">Correction</option></select>
-        <label class="field-label" for="report-location">Route, stop, or municipality</label><input id="report-location" class="field" required placeholder="e.g. Dau to San Fernando">
-        <label class="field-label" for="report-details">Details</label><textarea id="report-details" class="field textarea" rows="5" required placeholder="Include signboard, fare, landmarks, or other helpful details."></textarea>
-        <label class="field-label" for="report-contact">Email (optional)</label><input id="report-contact" class="field" type="email" placeholder="you@example.com">
-        <button class="primary-button" type="submit"><i data-lucide="send"></i> Prepare submission</button><p id="form-status" class="status" role="status"></p>
-        <p class="fine-print">This demo uses a mailto fallback. To collect submissions online, connect a free Formspree or Google Forms endpoint in <code>app.js</code>.</p>
+        <label class="field-label" for="report-type">What would you like to share?</label><select id="report-type" class="field" required><option value="New jeepney route">New jeepney route</option><option value="Fare update">Fare update</option><option value="Terminal or stop note">Terminal or stop note</option></select>
+        <label class="field-label" for="report-location">Route, stop, or municipality</label><input id="report-location" class="field" required maxlength="200" placeholder="e.g. Dau to San Fernando">
+        <label class="field-label" for="report-details">Details</label><textarea id="report-details" class="field textarea" rows="5" required maxlength="1500" placeholder="Include signboard, fare, landmarks, or other helpful details."></textarea>
+        <label class="field-label" for="report-contact">Email (optional)</label><input id="report-contact" class="field" type="email" maxlength="200" placeholder="you@example.com">
+        <input id="contrib-website" class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="primary-button" type="submit"><i data-lucide="send"></i> Send contribution</button><p id="form-status" class="status" role="status"></p>
+        <div id="contrib-result" class="result-card" hidden role="status"></div>
+        <p class="fine-print">Contributions are reviewed by our moderators before anything on the site changes. Your email is used only to follow up.</p>
       </form>
+    </section>
+
+    <section id="view-report" class="view">
+      <div class="page-heading"><p class="eyebrow">KEEP THE DATA ACCURATE</p><h1>Report a correction</h1><p>Wrong fare, moved terminal, suspended route? Tell us. A moderator verifies every report before the site changes.</p></div>
+      <div class="report-layout">
+        <form id="correction-form" class="panel contribution-form" novalidate>
+          <label class="field-label" for="cor-category">What kind of problem is it?</label>
+          <select id="cor-category" class="field" required>
+            <option value="fare">Wrong fare</option><option value="route">Route path or stops</option><option value="terminal">Terminal or stop location</option>
+            <option value="suspended">Route suspended or no longer operating</option><option value="schedule">Schedule or frequency</option><option value="landmark">Landmark or photo guide</option><option value="other">Something else</option>
+          </select>
+          <label class="field-label" for="cor-item">Which route or stop?</label>
+          <select id="cor-item" class="field" required></select>
+          <div id="cor-other-wrap" hidden><label class="field-label" for="cor-other">Name the route or place</label><input id="cor-other" class="field" maxlength="200" placeholder="e.g. Sindalan to Angeles"></div>
+          <div class="current-box"><small>What the site shows now</small><p id="cor-current">Choose an item to see what the site currently shows.</p></div>
+
+          <div id="cor-fare-group" class="subgroup">
+            <div class="two-col">
+              <div><label class="field-label" for="cor-fare-paid">Fare you paid or saw posted (₱)</label><input id="cor-fare-paid" class="field" type="number" inputmode="decimal" min="0" max="500" step="0.25" placeholder="e.g. 24"></div>
+              <div><label class="field-label" for="cor-fare-pax">Passenger type</label><select id="cor-fare-pax" class="field"><option value="regular">Regular</option><option value="discounted">Student / Senior / PWD</option></select></div>
+            </div>
+            <label class="field-label" for="cor-fare-type">Jeepney type</label><select id="cor-fare-type" class="field"><option value="">Not sure</option><option value="traditional">Traditional jeepney</option><option value="modern">Modern jeepney</option></select>
+          </div>
+
+          <label class="field-label" for="cor-correct">What should it say?</label>
+          <textarea id="cor-correct" class="field textarea" rows="4" required maxlength="1500"></textarea>
+          <p id="cor-help" class="fine-print"></p>
+
+          <div id="cor-loc-group" class="subgroup" hidden>
+            <button id="cor-locate" class="text-button" type="button"><i data-lucide="locate-fixed"></i> I'm at the right spot: save my location</button>
+            <p id="cor-loc-status" class="fine-print" role="status"></p>
+          </div>
+
+          <div class="two-col">
+            <div><label class="field-label" for="cor-source">How do you know?</label><select id="cor-source" class="field"><option>I rode or visited it</option><option>I saw a posted signboard or LTFRB notice</option><option>A driver, dispatcher or operator told me</option><option>Other</option></select></div>
+            <div><label class="field-label" for="cor-date">When did you notice?</label><input id="cor-date" class="field" type="date"></div>
+          </div>
+          <label class="field-label" for="cor-link">Link to a photo or source (optional)</label><input id="cor-link" class="field" type="url" maxlength="300" placeholder="https://…">
+          <label class="field-label" for="cor-email">Email (optional)</label><input id="cor-email" class="field" type="email" maxlength="200" placeholder="you@example.com">
+          <input id="cor-website" class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="primary-button" type="submit"><i data-lucide="send"></i> Send correction</button>
+          <p id="cor-status" class="status" role="status"></p>
+          <div id="cor-result" class="result-card" hidden role="status"></div>
+          <p class="fine-print">Your email is optional and used only to follow up on this report. Never include passwords or sensitive personal details.</p>
+        </form>
+
+        <aside class="report-side">
+          <section class="panel side-panel"><h2>How it works</h2>
+            <ol class="steps"><li><b>You send it.</b> Pick the route or stop and tell us what's different.</li><li><b>We verify.</b> A moderator checks it against the LTFRB fare guide and other reports.</li><li><b>The site updates.</b> Approved fixes go live within the day.</li></ol>
+          </section>
+          <section class="panel side-panel"><div class="side-head"><h2>My reports</h2><button id="my-reports-refresh" class="text-button" type="button" hidden><i data-lucide="refresh-cw"></i> Check status</button></div>
+            <ul id="my-reports" class="my-reports"></ul>
+            <p class="fine-print">Saved only on this device.</p>
+          </section>
+        </aside>
+      </div>
     </section>
   </main>
   <footer class="site-footer"><span>Biyaheng Pampanga</span><span>Community-powered · Always confirm route and fare locally</span></footer>
-  <nav class="mobile-nav" aria-label="Mobile navigation"><button class="active" data-view-link="planner"><i data-lucide="route"></i><span>Plan</span></button><button data-view-link="directory"><i data-lucide="map-pinned"></i><span>Stops</span></button><button data-view-link="fares"><i data-lucide="ticket"></i><span>Fares</span></button><button data-view-link="contribute"><i data-lucide="messages-square"></i><span>Share</span></button></nav>
+  <nav class="mobile-nav" aria-label="Mobile navigation"><button class="active" data-view-link="planner"><i data-lucide="route"></i><span>Plan</span></button><button data-view-link="directory"><i data-lucide="map-pinned"></i><span>Stops</span></button><button data-view-link="fares"><i data-lucide="ticket"></i><span>Fares</span></button><button data-view-link="contribute"><i data-lucide="messages-square"></i><span>Share</span></button><button data-view-link="report"><i data-lucide="flag"></i><span>Report</span></button></nav>
 </body>
 </html>

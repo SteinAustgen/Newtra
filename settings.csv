@@ -1,0 +1,20 @@
+key,value,description
+base_km,4,Kilometres covered by the base (minimum) fare
+traditional_base_fare,14,Traditional jeepney minimum fare in pesos for the first base_km
+traditional_per_km,2,Traditional jeepney pesos per succeeding kilometre
+modern_base_fare,17,Modern jeepney minimum fare in pesos for the first base_km
+modern_per_km,2.4,Modern jeepney pesos per succeeding kilometre
+discount_percent,20,Student / Senior Citizen / PWD discount (percent)
+discount_rounding,0.25,Round the discounted fare to the nearest this many pesos (0.01 = exact)
+km_rounding,up,"How trip distance becomes billable km: up, nearest or none"
+road_factor,1.3,Multiplier that turns straight-line distance into estimated road distance
+fare_effective_date,2026-09-28,Date the fare values above took effect (shown to commuters)
+fare_source,LTFRB fare guide for jeepneys,Where the fare values come from (shown to commuters)
+avg_speed_kmh,25,Free-flow jeepney speed used when live traffic is unavailable
+dwell_factor,1.25,Extra time for loading and unloading stops (1.25 = +25%)
+transfer_minutes,8,Waiting allowance added for each transfer
+walk_speed_kmh,4.5,Walking speed for the walk-to-terminal estimate
+rush_morning,07:00-09:00,Morning rush window (24-hour HH:MM-HH:MM)
+rush_evening,16:30-19:30,Evening rush window (24-hour HH:MM-HH:MM)
+rush_multiplier,1.4,Travel-time multiplier during rush windows (no live data)
+nearby_radius_km,3,"Terminals within this distance count as ""near me"""
